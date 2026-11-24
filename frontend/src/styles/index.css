@@ -115,8 +115,7 @@ a {
   color: inherit;
 }
 
-button,
-.button {
+button {
   min-height: 44px;
   border: 1px solid currentColor;
   background: transparent;
@@ -126,7 +125,6 @@ button,
 }
 
 button:focus-visible,
-.button:focus-visible,
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;

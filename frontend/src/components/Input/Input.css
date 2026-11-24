@@ -1,0 +1,20 @@
+.ui-input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid rgba(186, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font: inherit;
+    letter-spacing: 0.04em;
+}
+
+.ui-input:focus {
+    outline: 2px solid #ff7077;
+    outline-offset: 2px;
+}
+
+.ui-input::placeholder {
+    color: rgba(255, 255, 255, 0.44);
+}

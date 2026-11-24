@@ -40,6 +40,11 @@
   margin-top: 38px;
 }
 
+.hero__actions .ui-button--primary .ui-button__icon {
+  color: #ff7077;
+  filter: drop-shadow(0 0 5px rgba(255, 112, 119, 0.95));
+}
+
 @media (max-width: 720px) {
   .hero {
     min-height: 76svh;

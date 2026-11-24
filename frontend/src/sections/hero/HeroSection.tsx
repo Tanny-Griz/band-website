@@ -13,7 +13,15 @@ export function HeroSection() {
                 </p>
 
                 <div className="hero__actions" aria-label="Band actions">
-                    <Button href="#latest-release" variant="primary">
+                    <Button
+                        href="#latest-release"
+                        icon={
+                            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                <path d="M4 2.6 13 8l-9 5.4V2.6Z" fill="currentColor" />
+                            </svg>
+                        }
+                        variant="primary"
+                    >
                         Listen Now
                     </Button>
                     <Button href="#shows" variant="outline">
