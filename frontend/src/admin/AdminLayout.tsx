@@ -3,26 +3,29 @@ import { AdminIcon, type AdminIconName } from '../components/icons/AdminIcon'
 import { useShows } from '../hooks/useShows'
 import { useTours } from '../hooks/useTours'
 import { useVenues } from '../hooks/useVenues'
-import { AdminStatCard } from './AdminStatCard'
-import { AdminQuickActions } from './AdminQuickActions'
-import { AdminUpcomingShows } from './AdminUpcomingShows'
+import { AdminDashboard } from './AdminDashboard'
+
+export type AdminSection = 'dashboard' | 'tours' | 'venues' | 'shows'
 
 type AdminLayoutProps = {
+    activeSection: AdminSection
     username: string
     onLogout: () => void
+    onSectionChange: (section: AdminSection) => void
 }
 
-const adminSections: { label: string; icon: AdminIconName }[] = [
-    { label: 'Dashboard', icon: 'dashboard' },
-    { label: 'Tours', icon: 'tours' },
-    { label: 'Venues', icon: 'venue' },
-    { label: 'Shows', icon: 'shows' },
+const adminSections: { key: AdminSection; label: string; icon: AdminIconName }[] = [
+    { key: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+    { key: 'tours', label: 'Tours', icon: 'tours' },
+    { key: 'venues', label: 'Venues', icon: 'venue' },
+    { key: 'shows', label: 'Shows', icon: 'shows' },
 ]
 
-export function AdminLayout({ username, onLogout }: AdminLayoutProps) {
+export function AdminLayout({ activeSection, username, onLogout, onSectionChange }: AdminLayoutProps) {
     const { tours, loading: toursLoading, error: toursError } = useTours()
     const { venues, loading: venuesLoading, error: venuesError } = useVenues()
     const { shows, loading: showsLoading, error: showsError } = useShows()
+    const activeSectionLabel = adminSections.find((section) => section.key === activeSection)?.label ?? 'Dashboard'
 
     return (
         <div className="admin-shell">
@@ -35,19 +38,23 @@ export function AdminLayout({ username, onLogout }: AdminLayoutProps) {
                 <nav aria-label="Admin sections">
                     <p className="admin-nav-label">Management</p>
                     <ul className="admin-nav-list">
-                        {adminSections.map((section, index) => (
-                            <li key={section.label}>
-                                <Button
-                                    className="admin-nav-item"
-                                    disabled={index !== 0}
-                                    variant={index === 0 ? 'primary' : 'outline'}
-                                    aria-current={index === 0 ? 'page' : undefined}
-                                    icon={<AdminIcon name={section.icon} />}
-                                >
-                                    {section.label}
-                                </Button>
-                            </li>
-                        ))}
+                        {adminSections.map((section) => {
+                            const isActive = activeSection === section.key
+
+                            return (
+                                <li key={section.key}>
+                                    <Button
+                                        className="admin-nav-item"
+                                        aria-current={isActive ? 'page' : undefined}
+                                        icon={<AdminIcon name={section.icon} />}
+                                        onClick={() => onSectionChange(section.key)}
+                                        variant={isActive ? 'primary' : 'outline'}
+                                    >
+                                        {section.label}
+                                    </Button>
+                                </li>
+                            )
+                        })}
                     </ul>
                 </nav>
 
@@ -59,37 +66,31 @@ export function AdminLayout({ username, onLogout }: AdminLayoutProps) {
             <main className="admin-content">
                 <div className="admin-content-header">
                     <div>
-                        <p className="admin-kicker">Dashboard</p>
-                        <h2>Welcome back</h2>
+                        <p className="admin-kicker">{activeSectionLabel}</p>
+                        <h2>{activeSection === 'dashboard' ? 'Welcome back' : `${activeSectionLabel} management`}</h2>
                     </div>
                     <span className="admin-user">{username}</span>
                 </div>
 
-                <section className="admin-stat-grid" aria-label="Content totals">
-                    <AdminStatCard
-                        accent="teal"
-                        icon="tours"
-                        label="Tours"
-                        value={toursLoading ? '…' : toursError ? '—' : tours.length}
+                {activeSection === 'dashboard' ? (
+                    <AdminDashboard
+                        shows={shows}
+                        showsError={showsError}
+                        showsLoading={showsLoading}
+                        tours={tours}
+                        toursError={toursError}
+                        toursLoading={toursLoading}
+                        venues={venues}
+                        venuesError={venuesError}
+                        venuesLoading={venuesLoading}
                     />
-                    <AdminStatCard
-                        accent="teal"
-                        icon="venue"
-                        label="Venues"
-                        value={venuesLoading ? '…' : venuesError ? '—' : venues.length}
-                    />
-                    <AdminStatCard
-                        accent="red"
-                        icon="shows"
-                        label="Shows"
-                        value={showsLoading ? '…' : showsError ? '—' : shows.length}
-                    />
-                </section>
-
-                <div className="admin-dashboard-grid">
-                    <AdminUpcomingShows error={showsError} loading={showsLoading} shows={shows} />
-                    <AdminQuickActions />
-                </div>
+                ) : (
+                    <section className="admin-section-placeholder" aria-labelledby="admin-section-title">
+                        <p className="admin-kicker">Next step</p>
+                        <h3 id="admin-section-title">{activeSectionLabel} management</h3>
+                        <p>CRUD tools for this section will be added next.</p>
+                    </section>
+                )}
             </main>
         </div>
     )

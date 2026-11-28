@@ -69,6 +69,26 @@ export async function apiGet<T>(url: string): Promise<T> {
     return apiRequest<T>(url)
 }
 
+export async function apiPost<T, TBody>(url: string, body: TBody): Promise<T> {
+    return apiRequest<T>(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    })
+}
+
+export async function apiPut<T, TBody>(url: string, body: TBody): Promise<T> {
+    return apiRequest<T>(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    })
+}
+
+export async function apiDelete(url: string): Promise<void> {
+    return apiRequest<void>(url, { method: 'DELETE' })
+}
+
 export async function verifyAdminCredentials(username: string, password: string) {
     const authorization = `Basic ${window.btoa(`${username}:${password}`)}`
     const admin = await apiRequest<{ username: string }>('/api/auth/me', {

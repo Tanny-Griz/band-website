@@ -6,13 +6,14 @@ import {
     type AdminSession,
     verifyAdminCredentials,
 } from '../api/apiClient'
-import { AdminLayout } from './AdminLayout'
+import { AdminLayout, type AdminSection } from './AdminLayout'
 import { AdminLoginPage } from './AdminLoginPage'
 import './admin.css'
 
 export function AdminApp() {
     const [session, setSession] = useState<AdminSession | null>(getAdminSession)
     const [isRestoring, setIsRestoring] = useState(Boolean(session))
+    const [activeSection, setActiveSection] = useState<AdminSection>('dashboard')
 
     useEffect(() => {
         if (!session) {
@@ -45,5 +46,12 @@ export function AdminApp() {
         return <AdminLoginPage onLogin={handleLogin} />
     }
 
-    return <AdminLayout username={session.username} onLogout={handleLogout} />
+    return (
+        <AdminLayout
+            activeSection={activeSection}
+            onLogout={handleLogout}
+            onSectionChange={setActiveSection}
+            username={session.username}
+        />
+    )
 }
