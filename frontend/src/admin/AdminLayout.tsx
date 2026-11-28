@@ -1,5 +1,9 @@
 import { Button } from '../components/Button/Button'
 import { AdminIcon, type AdminIconName } from '../components/icons/AdminIcon'
+import { useShows } from '../hooks/useShows'
+import { useTours } from '../hooks/useTours'
+import { useVenues } from '../hooks/useVenues'
+import { AdminStatCard } from './AdminStatCard'
 
 type AdminLayoutProps = {
     username: string
@@ -14,6 +18,10 @@ const adminSections: { label: string; icon: AdminIconName }[] = [
 ]
 
 export function AdminLayout({ username, onLogout }: AdminLayoutProps) {
+    const { tours, loading: toursLoading, error: toursError } = useTours()
+    const { venues, loading: venuesLoading, error: venuesError } = useVenues()
+    const { shows, loading: showsLoading, error: showsError } = useShows()
+
     return (
         <div className="admin-shell">
             <aside className="admin-sidebar">
@@ -54,6 +62,27 @@ export function AdminLayout({ username, onLogout }: AdminLayoutProps) {
                     </div>
                     <span className="admin-user">{username}</span>
                 </header>
+
+                <section className="admin-stat-grid" aria-label="Content totals">
+                    <AdminStatCard
+                        accent="teal"
+                        icon="tours"
+                        label="Tours"
+                        value={toursLoading ? '…' : toursError ? '—' : tours.length}
+                    />
+                    <AdminStatCard
+                        accent="teal"
+                        icon="venue"
+                        label="Venues"
+                        value={venuesLoading ? '…' : venuesError ? '—' : venues.length}
+                    />
+                    <AdminStatCard
+                        accent="red"
+                        icon="shows"
+                        label="Shows"
+                        value={showsLoading ? '…' : showsError ? '—' : shows.length}
+                    />
+                </section>
 
                 <section className="admin-placeholder" aria-labelledby="admin-placeholder-title">
                     <p id="admin-placeholder-title">Dashboard content will appear here.</p>
