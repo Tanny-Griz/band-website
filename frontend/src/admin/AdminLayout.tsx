@@ -4,6 +4,8 @@ import { useShows } from '../hooks/useShows'
 import { useTours } from '../hooks/useTours'
 import { useVenues } from '../hooks/useVenues'
 import { AdminStatCard } from './AdminStatCard'
+import { AdminQuickActions } from './AdminQuickActions'
+import { AdminUpcomingShows } from './AdminUpcomingShows'
 
 type AdminLayoutProps = {
     username: string
@@ -55,13 +57,13 @@ export function AdminLayout({ username, onLogout }: AdminLayoutProps) {
             </aside>
 
             <main className="admin-content">
-                <header className="admin-content-header">
+                <div className="admin-content-header">
                     <div>
                         <p className="admin-kicker">Dashboard</p>
                         <h2>Welcome back</h2>
                     </div>
                     <span className="admin-user">{username}</span>
-                </header>
+                </div>
 
                 <section className="admin-stat-grid" aria-label="Content totals">
                     <AdminStatCard
@@ -84,9 +86,10 @@ export function AdminLayout({ username, onLogout }: AdminLayoutProps) {
                     />
                 </section>
 
-                <section className="admin-placeholder" aria-labelledby="admin-placeholder-title">
-                    <p id="admin-placeholder-title">Dashboard content will appear here.</p>
-                </section>
+                <div className="admin-dashboard-grid">
+                    <AdminUpcomingShows error={showsError} loading={showsLoading} shows={shows} />
+                    <AdminQuickActions />
+                </div>
             </main>
         </div>
     )

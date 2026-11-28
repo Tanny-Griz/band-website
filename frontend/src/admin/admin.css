@@ -29,7 +29,8 @@
 }
 
 .admin-login-card h1,
-.admin-content h2 {
+.admin-content h2,
+.admin-section-header h3 {
     margin: 12px 0 0;
     font-weight: 300;
     letter-spacing: 0.08em;
@@ -225,16 +226,161 @@
     line-height: 0.9;
 }
 
-.admin-placeholder {
-    max-width: 620px;
-    margin-top: clamp(72px, 12vw, 140px);
+.admin-upcoming-shows {
+    margin: 0;
+    padding: 24px 28px 12px;
+    border: 1px solid rgba(186, 255, 255, 0.28);
+    border-radius: 16px;
+    background: rgba(3, 10, 12, 0.72);
 }
 
-.admin-placeholder p {
-    max-width: 480px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.68);
-    line-height: 1.7;
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 0.8fr);
+    gap: 18px;
+    margin-top: 32px;
+}
+
+.admin-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.admin-section-header h3 {
+    margin-top: 10px;
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+.admin-section-link {
+    padding-top: 5px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.admin-shows-table-wrap {
+    overflow-x: auto;
+    margin-top: 22px;
+}
+
+.admin-shows-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-shows-table th {
+    padding: 0 12px 12px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.admin-shows-table td {
+    padding: 10px 12px;
+    border-top: 1px solid rgba(186, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.admin-show-date {
+    display: inline-grid;
+    min-width: 66px;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 10px;
+    border-left: 2px solid #ff4d55;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    text-align: center;
+}
+
+.admin-show-date__month {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+.admin-show-date__day {
+    color: #fff;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.admin-show-tour {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+.admin-show-actions {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 18px !important;
+    letter-spacing: 0.12em;
+    text-align: right;
+}
+
+.admin-table-state {
+    padding: 28px 12px !important;
+    color: rgba(255, 255, 255, 0.62) !important;
+    text-align: center;
+}
+
+.admin-quick-actions {
+    min-height: 100%;
+    padding: 24px;
+    border: 1px solid rgba(186, 255, 255, 0.28);
+    border-radius: 16px;
+    background: rgba(3, 10, 12, 0.72);
+}
+
+.admin-quick-actions h3 {
+    margin: 10px 0 24px;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+.admin-quick-actions__list {
+    display: grid;
+    gap: 14px;
+}
+
+.admin-quick-action {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 70px;
+    padding-inline: 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+.admin-quick-action .ui-button__icon,
+.admin-quick-action .admin-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.admin-quick-action:disabled {
+    cursor: default;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 @media (max-width: 760px) {
@@ -263,5 +409,14 @@
 
     .admin-stat-grid {
         grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-upcoming-shows,
+    .admin-quick-actions {
+        padding: 20px 12px 8px;
     }
 }
