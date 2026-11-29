@@ -6,7 +6,8 @@ import {
     type AdminSession,
     verifyAdminCredentials,
 } from '../api/apiClient'
-import { AdminLayout, type AdminSection } from './AdminLayout'
+import { AdminLayout } from './AdminLayout'
+import type { AdminSection } from './config/adminSections'
 import { AdminLoginPage } from './AdminLoginPage'
 import './admin.css'
 

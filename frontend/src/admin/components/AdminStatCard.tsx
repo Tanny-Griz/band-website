@@ -1,4 +1,4 @@
-import { AdminIcon, type AdminIconName } from '../components/icons/AdminIcon'
+import { AdminIcon, type AdminIconName } from './AdminIcon'
 
 type AdminStatCardProps = {
     label: string

@@ -1,18 +1,12 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { ApiError } from '../api/apiClient'
-import { createVenue, deleteVenue, updateVenue, type VenueInput } from '../api/venueApi'
-import { Button } from '../components/Button/Button'
-import { Input } from '../components/Input/Input'
-import { AdminIcon } from '../components/icons/AdminIcon'
-import type { Venue } from '../types/venue'
-import { AdminModal } from './AdminModal'
-
-type AdminVenuesPageProps = {
-    venues: Venue[]
-    loading: boolean
-    error: string | null
-    reloadVenues: () => Promise<void>
-}
+import { ApiError } from '../../api/apiClient'
+import { createVenue, deleteVenue, updateVenue, type VenueInput } from '../../api/venueApi'
+import { Button } from '../../components/Button/Button'
+import { Input } from '../../components/Input/Input'
+import { useVenues } from '../../hooks/useVenues'
+import type { Venue } from '../../types/venue'
+import { AdminIcon } from '../components/AdminIcon'
+import { AdminModal } from '../components/AdminModal'
 
 const emptyVenue: VenueInput = {
     venueName: '',
@@ -21,7 +15,8 @@ const emptyVenue: VenueInput = {
     country: '',
 }
 
-export function AdminVenuesPage({ venues, loading, error, reloadVenues }: AdminVenuesPageProps) {
+export function VenuesPage() {
+    const { venues, loading, error, reloadVenues } = useVenues()
     const [search, setSearch] = useState('')
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [editingVenue, setEditingVenue] = useState<Venue | null>(null)

@@ -1,5 +1,5 @@
-import { Button } from '../components/Button/Button'
-import { AdminIcon, type AdminIconName } from '../components/icons/AdminIcon'
+import { Button } from '../../components/Button/Button'
+import { AdminIcon, type AdminIconName } from './AdminIcon'
 
 const quickActions: { label: string; icon: AdminIconName; variant: 'primary' | 'outline' }[] = [
     { label: 'Add Show', icon: 'add-show', variant: 'primary' },

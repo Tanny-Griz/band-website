@@ -1,12 +1,10 @@
 import { Button } from '../components/Button/Button'
-import { AdminIcon, type AdminIconName } from '../components/icons/AdminIcon'
-import { useShows } from '../hooks/useShows'
-import { useTours } from '../hooks/useTours'
-import { useVenues } from '../hooks/useVenues'
-import { AdminDashboard } from './AdminDashboard'
-import { AdminVenuesPage } from './AdminVenuesPage'
-
-export type AdminSection = 'dashboard' | 'tours' | 'venues' | 'shows'
+import { AdminIcon } from './components/AdminIcon'
+import { adminSections, type AdminSection } from './config/adminSections'
+import { DashboardPage } from './pages/DashboardPage'
+import { ShowsPage } from './pages/ShowsPage'
+import { ToursPage } from './pages/ToursPage'
+import { VenuesPage } from './pages/VenuesPage'
 
 type AdminLayoutProps = {
     activeSection: AdminSection
@@ -15,17 +13,7 @@ type AdminLayoutProps = {
     onSectionChange: (section: AdminSection) => void
 }
 
-const adminSections: { key: AdminSection; label: string; icon: AdminIconName }[] = [
-    { key: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
-    { key: 'tours', label: 'Tours', icon: 'tours' },
-    { key: 'venues', label: 'Venues', icon: 'venue' },
-    { key: 'shows', label: 'Shows', icon: 'shows' },
-]
-
 export function AdminLayout({ activeSection, username, onLogout, onSectionChange }: AdminLayoutProps) {
-    const { tours, loading: toursLoading, error: toursError } = useTours()
-    const { venues, loading: venuesLoading, error: venuesError, reloadVenues } = useVenues()
-    const { shows, loading: showsLoading, error: showsError } = useShows()
     const activeSectionLabel = adminSections.find((section) => section.key === activeSection)?.label ?? 'Dashboard'
 
     return (
@@ -74,30 +62,13 @@ export function AdminLayout({ activeSection, username, onLogout, onSectionChange
                 </div>
 
                 {activeSection === 'dashboard' ? (
-                    <AdminDashboard
-                        shows={shows}
-                        showsError={showsError}
-                        showsLoading={showsLoading}
-                        tours={tours}
-                        toursError={toursError}
-                        toursLoading={toursLoading}
-                        venues={venues}
-                        venuesError={venuesError}
-                        venuesLoading={venuesLoading}
-                    />
+                    <DashboardPage />
                 ) : activeSection === 'venues' ? (
-                    <AdminVenuesPage
-                        error={venuesError}
-                        loading={venuesLoading}
-                        reloadVenues={reloadVenues}
-                        venues={venues}
-                    />
+                    <VenuesPage />
+                ) : activeSection === 'tours' ? (
+                    <ToursPage />
                 ) : (
-                    <section className="admin-section-placeholder" aria-labelledby="admin-section-title">
-                        <p className="admin-kicker">Next step</p>
-                        <h3 id="admin-section-title">{activeSectionLabel} management</h3>
-                        <p>CRUD tools for this section will be added next.</p>
-                    </section>
+                    <ShowsPage />
                 )}
             </main>
         </div>

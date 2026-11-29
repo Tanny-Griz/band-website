@@ -1,4 +1,4 @@
-import type { Show } from '../types/show'
+import type { Show } from '../../types/show'
 
 type AdminUpcomingShowsProps = {
     shows: Show[]

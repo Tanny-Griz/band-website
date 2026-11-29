@@ -1,33 +1,15 @@
-import type { Show } from '../types/show'
-import type { Tour } from '../types/tour'
-import type { Venue } from '../types/venue'
-import { AdminQuickActions } from './AdminQuickActions'
-import { AdminStatCard } from './AdminStatCard'
-import { AdminUpcomingShows } from './AdminUpcomingShows'
+import { useShows } from '../../hooks/useShows'
+import { useTours } from '../../hooks/useTours'
+import { useVenues } from '../../hooks/useVenues'
+import { AdminQuickActions } from '../components/AdminQuickActions'
+import { AdminStatCard } from '../components/AdminStatCard'
+import { AdminUpcomingShows } from '../components/AdminUpcomingShows'
 
-type AdminDashboardProps = {
-    tours: Tour[]
-    toursLoading: boolean
-    toursError: string | null
-    venues: Venue[]
-    venuesLoading: boolean
-    venuesError: string | null
-    shows: Show[]
-    showsLoading: boolean
-    showsError: string | null
-}
+export function DashboardPage() {
+    const { tours, loading: toursLoading, error: toursError } = useTours()
+    const { venues, loading: venuesLoading, error: venuesError } = useVenues()
+    const { shows, loading: showsLoading, error: showsError } = useShows()
 
-export function AdminDashboard({
-    tours,
-    toursLoading,
-    toursError,
-    venues,
-    venuesLoading,
-    venuesError,
-    shows,
-    showsLoading,
-    showsError,
-}: AdminDashboardProps) {
     return (
         <>
             <section className="admin-stat-grid" aria-label="Content totals">
