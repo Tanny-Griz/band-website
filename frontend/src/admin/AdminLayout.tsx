@@ -4,6 +4,7 @@ import { useShows } from '../hooks/useShows'
 import { useTours } from '../hooks/useTours'
 import { useVenues } from '../hooks/useVenues'
 import { AdminDashboard } from './AdminDashboard'
+import { AdminVenuesPage } from './AdminVenuesPage'
 
 export type AdminSection = 'dashboard' | 'tours' | 'venues' | 'shows'
 
@@ -23,7 +24,7 @@ const adminSections: { key: AdminSection; label: string; icon: AdminIconName }[]
 
 export function AdminLayout({ activeSection, username, onLogout, onSectionChange }: AdminLayoutProps) {
     const { tours, loading: toursLoading, error: toursError } = useTours()
-    const { venues, loading: venuesLoading, error: venuesError } = useVenues()
+    const { venues, loading: venuesLoading, error: venuesError, reloadVenues } = useVenues()
     const { shows, loading: showsLoading, error: showsError } = useShows()
     const activeSectionLabel = adminSections.find((section) => section.key === activeSection)?.label ?? 'Dashboard'
 
@@ -83,6 +84,13 @@ export function AdminLayout({ activeSection, username, onLogout, onSectionChange
                         venues={venues}
                         venuesError={venuesError}
                         venuesLoading={venuesLoading}
+                    />
+                ) : activeSection === 'venues' ? (
+                    <AdminVenuesPage
+                        error={venuesError}
+                        loading={venuesLoading}
+                        reloadVenues={reloadVenues}
+                        venues={venues}
                     />
                 ) : (
                     <section className="admin-section-placeholder" aria-labelledby="admin-section-title">

@@ -1,4 +1,4 @@
-export type AdminIconName = 'dashboard' | 'tours' | 'venue' | 'shows' | 'add-show' | 'add-tour' | 'add-venue'
+export type AdminIconName = 'dashboard' | 'tours' | 'venue' | 'shows' | 'add-show' | 'add-tour' | 'add-venue' | 'edit' | 'delete'
 
 type AdminIconProps = {
     name: AdminIconName
@@ -10,6 +10,23 @@ export function AdminIcon({ name }: AdminIconProps) {
             <svg className="admin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="m3 10.5 9-7.5 9 7.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
                 <path d="M5.5 9.5V21h13V9.5M9.5 21v-6h5v6" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8" />
+            </svg>
+        )
+    }
+
+    if (name === 'edit') {
+        return (
+            <svg className="admin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4 16.5-.8 4.3 4.3-.8L19.7 7.8a2.1 2.1 0 0 0-3-3L4 16.5Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+                <path d="m14.8 6.2 3 3" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+            </svg>
+        )
+    }
+
+    if (name === 'delete') {
+        return (
+            <svg className="admin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 7h14M10 4h4l1 3H9l1-3ZM8 7l.7 13h6.6L16 7M10 10v7M14 10v7" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
             </svg>
         )
     }

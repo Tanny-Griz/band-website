@@ -4,7 +4,7 @@ import './Button.css'
 type ButtonVariant = 'primary' | 'outline' | 'media' | 'ticket'
 
 type ButtonProps = {
-  children: ReactNode
+  children?: ReactNode
   className?: string
   href?: string
   icon?: ReactNode

@@ -58,7 +58,6 @@
 
 .admin-form-error {
     margin: 0;
-    color: #ff9da1;
     font-size: 13px;
 }
 
@@ -167,6 +166,181 @@
 
 .admin-content h2 {
     font-size: clamp(22px, 4vw, 36px);
+}
+
+.admin-venues-page {
+    margin-top: 32px;
+    padding: 20px 24px 12px;
+    border: 1px solid rgba(186, 255, 255, 0.28);
+    border-radius: 16px;
+    background: rgba(3, 10, 12, 0.72);
+}
+
+.admin-venues-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.admin-search-field {
+    width: min(100%, 440px);
+}
+
+.admin-venues-table-wrap {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.admin-venues-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-venues-table th {
+    padding: 0 12px 12px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.admin-venues-table td {
+    padding: 10px 12px;
+    border-top: 1px solid rgba(186, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.admin-venue-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.admin-table-action {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    border-radius: 8px;
+}
+
+.admin-table-action .ui-button__icon,
+.admin-table-action .admin-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.admin-table-action--danger {
+    border-color: rgba(255, 77, 85, 0.68);
+    color: #ff7077;
+}
+
+.admin-table-action--danger:hover {
+    border-color: #ff7077;
+    background: rgba(255, 58, 66, 0.18);
+}
+
+.admin-action-error,
+.admin-success-message {
+    margin: 16px 0 0;
+    font-size: 13px;
+}
+
+.admin-action-error,
+.admin-form-error {
+    color: #ff9da1;
+}
+
+.admin-success-message {
+    color: #67e6b0;
+}
+
+.admin-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+}
+
+.admin-modal {
+    width: min(100%, 520px);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid rgba(186, 255, 255, 0.3);
+    border-radius: 16px;
+    background: #071012;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+}
+
+.admin-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-modal__header h3 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+.admin-modal__close {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.admin-modal__close:hover {
+    color: #fff;
+}
+
+.admin-venue-form {
+    display: grid;
+    gap: 18px;
+}
+
+.admin-venue-form label {
+    display: grid;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.admin-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.admin-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
 }
 
 .admin-user {
@@ -441,6 +615,35 @@
     .admin-upcoming-shows,
     .admin-quick-actions {
         padding: 20px 12px 8px;
+    }
+
+    .admin-venues-page {
+        padding: 16px 12px 8px;
+    }
+
+    .admin-venues-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-search-field {
+        width: 100%;
+    }
+
+    .admin-modal {
+        padding: 22px 18px;
+    }
+
+    .admin-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-modal__actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-modal__actions .ui-button {
+        width: 100%;
     }
 
     .admin-section-placeholder {

@@ -62,7 +62,13 @@ export async function apiRequest<T>(url: string, options: RequestInit = {}): Pro
         return undefined as T
     }
 
-    return response.json()
+    const responseBody = await response.text()
+
+    if (!responseBody) {
+        return undefined as T
+    }
+
+    return JSON.parse(responseBody) as T
 }
 
 export async function apiGet<T>(url: string): Promise<T> {
