@@ -44,31 +44,38 @@ export function clearAdminSession() {
 export async function apiRequest<T>(url: string, options: RequestInit = {}): Promise<T> {
     const headers = new Headers(options.headers)
     const storedSession = getAdminSession()
+    const requestController = new AbortController()
+    const timeoutId = window.setTimeout(() => requestController.abort(), 10000)
 
     if (storedSession && !headers.has('Authorization')) {
         headers.set('Authorization', storedSession.authorization)
     }
 
-    const response = await fetch(`${getApiBaseUrl()}${url}`, {
-        ...options,
-        headers,
-    })
+    try {
+        const response = await fetch(`${getApiBaseUrl()}${url}`, {
+            ...options,
+            headers,
+            signal: options.signal ?? requestController.signal,
+        })
 
-    if (!response.ok) {
-        throw new ApiError(response.status)
+        if (!response.ok) {
+            throw new ApiError(response.status)
+        }
+
+        if (response.status === 204) {
+            return undefined as T
+        }
+
+        const responseBody = await response.text()
+
+        if (!responseBody) {
+            return undefined as T
+        }
+
+        return JSON.parse(responseBody) as T
+    } finally {
+        window.clearTimeout(timeoutId)
     }
-
-    if (response.status === 204) {
-        return undefined as T
-    }
-
-    const responseBody = await response.text()
-
-    if (!responseBody) {
-        return undefined as T
-    }
-
-    return JSON.parse(responseBody) as T
 }
 
 export async function apiGet<T>(url: string): Promise<T> {

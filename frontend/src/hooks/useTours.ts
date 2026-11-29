@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getTours } from '../api/tourApi'
 import type { Tour } from '../types/tour'
 
@@ -7,20 +7,23 @@ export function useTours() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
-    useEffect(() => {
-        async function loadTours() {
-            try {
-                const data = await getTours()
-                setTours(data)
-            } catch {
-                setError('Failed to load tours')
-            } finally {
-                setLoading(false)
-            }
-        }
+    const reloadTours = useCallback(async () => {
+        setLoading(true)
+        setError(null)
 
-        loadTours()
+        try {
+            const data = await getTours()
+            setTours(data)
+        } catch {
+            setError('Failed to load tours')
+        } finally {
+            setLoading(false)
+        }
     }, [])
 
-    return { tours, loading, error }
+    useEffect(() => {
+        void Promise.resolve().then(reloadTours)
+    }, [reloadTours])
+
+    return { tours, loading, error, reloadTours }
 }

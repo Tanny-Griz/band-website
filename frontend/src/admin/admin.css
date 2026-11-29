@@ -66,6 +66,11 @@
     margin-top: 8px;
 }
 
+.admin-submit:disabled,
+.admin-entity-form .ui-button[type="submit"]:disabled {
+    cursor: wait;
+}
+
 .admin-shell {
     min-height: 100vh;
     display: grid;
@@ -113,10 +118,6 @@
 .admin-nav-item:not(:disabled):hover {
     border-color: rgba(255, 112, 119, 0.65);
     color: #fff;
-}
-
-.admin-nav-item:disabled {
-    cursor: default;
 }
 
 .admin-logout {
@@ -168,7 +169,7 @@
     font-size: clamp(22px, 4vw, 36px);
 }
 
-.admin-venues-page {
+.admin-entity-page {
     margin-top: 32px;
     padding: 20px 24px 12px;
     border: 1px solid rgba(186, 255, 255, 0.28);
@@ -176,7 +177,7 @@
     background: rgba(3, 10, 12, 0.72);
 }
 
-.admin-venues-toolbar {
+.admin-entity-toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -187,19 +188,19 @@
     width: min(100%, 440px);
 }
 
-.admin-venues-table-wrap {
+.admin-entity-table-wrap {
     overflow-x: auto;
     margin-top: 20px;
 }
 
-.admin-venues-table {
+.admin-entity-table {
     width: 100%;
     min-width: 680px;
     border-collapse: collapse;
     text-align: left;
 }
 
-.admin-venues-table th {
+.admin-entity-table th {
     padding: 0 12px 12px;
     color: rgba(255, 255, 255, 0.62);
     font-size: 11px;
@@ -208,7 +209,7 @@
     text-transform: uppercase;
 }
 
-.admin-venues-table td {
+.admin-entity-table td {
     padding: 10px 12px;
     border-top: 1px solid rgba(186, 255, 255, 0.18);
     color: rgba(255, 255, 255, 0.88);
@@ -216,7 +217,29 @@
     white-space: nowrap;
 }
 
-.admin-venue-actions {
+.admin-tours-table {
+    min-width: 820px;
+}
+
+.admin-tour-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border: 1px solid rgba(103, 230, 176, 0.42);
+    border-radius: 999px;
+    background: rgba(103, 230, 176, 0.12);
+    color: #67e6b0;
+    font-size: 12px;
+}
+
+.admin-tour-status--completed {
+    border-color: rgba(186, 255, 255, 0.28);
+    background: rgba(186, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.admin-entity-actions {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
@@ -256,6 +279,16 @@
 .admin-action-error,
 .admin-form-error {
     color: #ff9da1;
+}
+
+.admin-form-hint {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13px;
+}
+
+.ui-input:read-only {
+    color: rgba(255, 255, 255, 0.62);
 }
 
 .admin-success-message {
@@ -316,12 +349,12 @@
     color: #fff;
 }
 
-.admin-venue-form {
+.admin-entity-form {
     display: grid;
     gap: 18px;
 }
 
-.admin-venue-form label {
+.admin-entity-form label {
     display: grid;
     gap: 8px;
     color: rgba(255, 255, 255, 0.78);
@@ -421,6 +454,10 @@
     font-size: clamp(42px, 5vw, 64px);
     font-weight: 300;
     line-height: 0.9;
+}
+
+.admin-tour-stat-grid {
+    margin-top: 18px;
 }
 
 .admin-upcoming-shows {
@@ -617,11 +654,11 @@
         padding: 20px 12px 8px;
     }
 
-    .admin-venues-page {
+    .admin-entity-page {
         padding: 16px 12px 8px;
     }
 
-    .admin-venues-toolbar {
+    .admin-entity-toolbar {
         align-items: stretch;
         flex-direction: column;
     }

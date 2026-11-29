@@ -108,8 +108,8 @@ export function VenuesPage() {
     }
 
     return (
-        <section className="admin-venues-page" aria-labelledby="venues-table-title">
-            <div className="admin-venues-toolbar">
+        <section className="admin-entity-page" aria-labelledby="venues-table-title">
+            <div className="admin-entity-toolbar">
                 <label className="admin-search-field">
                     <span className="sr-only">Search venues</span>
                     <Input
@@ -127,8 +127,8 @@ export function VenuesPage() {
             {actionError && !isModalOpen && <p className="admin-action-error" role="alert">{actionError}</p>}
             {successMessage && <p className="admin-success-message" role="status">{successMessage}</p>}
 
-            <div className="admin-venues-table-wrap">
-                <table className="admin-venues-table">
+            <div className="admin-entity-table-wrap">
+                <table className="admin-entity-table">
                     <caption className="sr-only" id="venues-table-title">Venues</caption>
                     <thead>
                         <tr>
@@ -151,7 +151,7 @@ export function VenuesPage() {
                                 <td>{venue.city}</td>
                                 <td>{venue.state || '—'}</td>
                                 <td>{venue.country}</td>
-                                <td className="admin-venue-actions">
+                                <td className="admin-entity-actions">
                                     <Button aria-label={`Edit ${venue.venueName}`} className="admin-table-action" icon={<AdminIcon name="edit" />} onClick={() => openEditModal(venue)} variant="outline" />
                                     <Button aria-label={`Delete ${venue.venueName}`} className="admin-table-action admin-table-action--danger" icon={<AdminIcon name="delete" />} onClick={() => handleDelete(venue)} variant="outline" />
                                 </td>
@@ -163,7 +163,7 @@ export function VenuesPage() {
 
             {isModalOpen && (
                 <AdminModal onClose={closeModal} title={editingVenue ? 'Edit Venue' : 'Add Venue'}>
-                    <form className="admin-venue-form" onSubmit={handleSubmit}>
+                    <form className="admin-entity-form" onSubmit={handleSubmit}>
                         <label>
                             Venue name *
                             <Input required value={formValues.venueName} onChange={(event) => updateField('venueName', event.target.value)} />
