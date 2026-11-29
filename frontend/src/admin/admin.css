@@ -668,10 +668,6 @@
     height: 28px;
 }
 
-.admin-quick-action:disabled {
-    cursor: default;
-}
-
 .sr-only {
     position: absolute;
     width: 1px;

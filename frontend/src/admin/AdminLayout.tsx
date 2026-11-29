@@ -1,5 +1,6 @@
 import { Button } from '../components/Button/Button'
 import { AdminIcon } from './components/AdminIcon'
+import type { AdminQuickAction } from './components/AdminQuickActions'
 import { adminSections, type AdminSection } from './config/adminSections'
 import { DashboardPage } from './pages/DashboardPage'
 import { ShowsPage } from './pages/ShowsPage'
@@ -10,10 +11,21 @@ type AdminLayoutProps = {
     activeSection: AdminSection
     username: string
     onLogout: () => void
+    onActionHandled: () => void
+    onQuickAction: (action: AdminQuickAction) => void
     onSectionChange: (section: AdminSection) => void
+    requestedAction: AdminQuickAction | null
 }
 
-export function AdminLayout({ activeSection, username, onLogout, onSectionChange }: AdminLayoutProps) {
+export function AdminLayout({
+    activeSection,
+    username,
+    onLogout,
+    onActionHandled,
+    onQuickAction,
+    onSectionChange,
+    requestedAction,
+}: AdminLayoutProps) {
     const activeSectionLabel = adminSections.find((section) => section.key === activeSection)?.label ?? 'Dashboard'
 
     return (
@@ -62,13 +74,13 @@ export function AdminLayout({ activeSection, username, onLogout, onSectionChange
                 </div>
 
                 {activeSection === 'dashboard' ? (
-                    <DashboardPage />
+                    <DashboardPage onQuickAction={onQuickAction} />
                 ) : activeSection === 'venues' ? (
-                    <VenuesPage />
+                    <VenuesPage onActionHandled={onActionHandled} openCreateRequested={requestedAction === 'venue'} />
                 ) : activeSection === 'tours' ? (
-                    <ToursPage />
+                    <ToursPage onActionHandled={onActionHandled} openCreateRequested={requestedAction === 'tour'} />
                 ) : (
-                    <ShowsPage />
+                    <ShowsPage onActionHandled={onActionHandled} openCreateRequested={requestedAction === 'show'} />
                 )}
             </main>
         </div>

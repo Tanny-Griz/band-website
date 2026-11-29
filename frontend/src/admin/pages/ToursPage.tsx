@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/apiClient'
 import { createTour, deleteTour, updateTour, type TourInput } from '../../api/tourApi'
 import { Button } from '../../components/Button/Button'
@@ -31,7 +31,12 @@ function formatTourDate(date: string) {
     }).format(new Date(`${date}T00:00:00`))
 }
 
-export function ToursPage() {
+type ToursPageProps = {
+    openCreateRequested: boolean
+    onActionHandled: () => void
+}
+
+export function ToursPage({ openCreateRequested, onActionHandled }: ToursPageProps) {
     const { tours, loading, error, reloadTours } = useTours()
     const { shows, error: showsError } = useShows()
     const { band, loading: bandLoading, error: bandError } = useBand()
@@ -42,6 +47,20 @@ export function ToursPage() {
     const [isSaving, setIsSaving] = useState(false)
     const [actionError, setActionError] = useState<string | null>(null)
     const [successMessage, setSuccessMessage] = useState<string | null>(null)
+
+    useEffect(() => {
+        if (!openCreateRequested) {
+            return
+        }
+
+        void Promise.resolve().then(() => {
+            setEditingTour(null)
+            setFormValues(emptyTour)
+            setActionError(null)
+            setIsModalOpen(true)
+            onActionHandled()
+        })
+    }, [onActionHandled, openCreateRequested])
 
     const filteredTours = useMemo(() => {
         const normalizedSearch = search.trim().toLowerCase()

@@ -7,6 +7,7 @@ import {
     verifyAdminCredentials,
 } from '../api/apiClient'
 import { AdminLayout } from './AdminLayout'
+import type { AdminQuickAction } from './components/AdminQuickActions'
 import type { AdminSection } from './config/adminSections'
 import { AdminLoginPage } from './AdminLoginPage'
 import './admin.css'
@@ -15,6 +16,7 @@ export function AdminApp() {
     const [session, setSession] = useState<AdminSession | null>(getAdminSession)
     const [isRestoring, setIsRestoring] = useState(Boolean(session))
     const [activeSection, setActiveSection] = useState<AdminSection>('dashboard')
+    const [requestedAction, setRequestedAction] = useState<AdminQuickAction | null>(null)
 
     useEffect(() => {
         if (!session) {
@@ -39,6 +41,17 @@ export function AdminApp() {
         setSession(null)
     }
 
+    function handleQuickAction(action: AdminQuickAction) {
+        const targetSection: Record<AdminQuickAction, AdminSection> = {
+            show: 'shows',
+            tour: 'tours',
+            venue: 'venues',
+        }
+
+        setRequestedAction(action)
+        setActiveSection(targetSection[action])
+    }
+
     if (isRestoring) {
         return <div className="admin-loading">Checking session…</div>
     }
@@ -51,7 +64,10 @@ export function AdminApp() {
         <AdminLayout
             activeSection={activeSection}
             onLogout={handleLogout}
+            onActionHandled={() => setRequestedAction(null)}
+            onQuickAction={handleQuickAction}
             onSectionChange={setActiveSection}
+            requestedAction={requestedAction}
             username={session.username}
         />
     )

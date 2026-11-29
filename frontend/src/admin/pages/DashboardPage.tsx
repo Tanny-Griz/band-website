@@ -6,8 +6,13 @@ import { AdminBandProfile } from '../components/AdminBandProfile'
 import { AdminQuickActions } from '../components/AdminQuickActions'
 import { AdminStatCard } from '../components/AdminStatCard'
 import { AdminUpcomingShows } from '../components/AdminUpcomingShows'
+import type { AdminQuickAction } from '../components/AdminQuickActions'
 
-export function DashboardPage() {
+type DashboardPageProps = {
+    onQuickAction: (action: AdminQuickAction) => void
+}
+
+export function DashboardPage({ onQuickAction }: DashboardPageProps) {
     const { tours, loading: toursLoading, error: toursError } = useTours()
     const { venues, loading: venuesLoading, error: venuesError } = useVenues()
     const { shows, loading: showsLoading, error: showsError } = useShows()
@@ -38,7 +43,7 @@ export function DashboardPage() {
 
             <div className="admin-dashboard-grid">
                 <AdminUpcomingShows error={showsError} loading={showsLoading} shows={shows} />
-                <AdminQuickActions />
+                <AdminQuickActions onAction={onQuickAction} />
             </div>
 
             <AdminBandProfile band={band} error={bandError} loading={bandLoading} reloadBand={reloadBand} />

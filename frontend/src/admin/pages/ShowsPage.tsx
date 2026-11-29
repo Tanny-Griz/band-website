@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/apiClient'
 import { createShow, deleteShow, updateShow, type ShowInput } from '../../api/showApi'
 import { Button } from '../../components/Button/Button'
@@ -35,7 +35,12 @@ function toDateTimeInput(showDateTime: string) {
     return showDateTime.slice(0, 16)
 }
 
-export function ShowsPage() {
+type ShowsPageProps = {
+    openCreateRequested: boolean
+    onActionHandled: () => void
+}
+
+export function ShowsPage({ openCreateRequested, onActionHandled }: ShowsPageProps) {
     const { shows, loading, error, reloadShows } = useShows()
     const { tours, loading: toursLoading } = useTours()
     const { venues, loading: venuesLoading } = useVenues()
@@ -46,6 +51,20 @@ export function ShowsPage() {
     const [isSaving, setIsSaving] = useState(false)
     const [actionError, setActionError] = useState<string | null>(null)
     const [successMessage, setSuccessMessage] = useState<string | null>(null)
+
+    useEffect(() => {
+        if (!openCreateRequested) {
+            return
+        }
+
+        void Promise.resolve().then(() => {
+            setEditingShow(null)
+            setFormValues(emptyShow)
+            setActionError(null)
+            setIsModalOpen(true)
+            onActionHandled()
+        })
+    }, [onActionHandled, openCreateRequested])
 
     const filteredShows = useMemo(() => {
         const normalizedSearch = search.trim().toLowerCase()

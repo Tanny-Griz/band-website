@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/apiClient'
 import { createVenue, deleteVenue, updateVenue, type VenueInput } from '../../api/venueApi'
 import { Button } from '../../components/Button/Button'
@@ -15,7 +15,12 @@ const emptyVenue: VenueInput = {
     country: '',
 }
 
-export function VenuesPage() {
+type VenuesPageProps = {
+    openCreateRequested: boolean
+    onActionHandled: () => void
+}
+
+export function VenuesPage({ openCreateRequested, onActionHandled }: VenuesPageProps) {
     const { venues, loading, error, reloadVenues } = useVenues()
     const [search, setSearch] = useState('')
     const [isModalOpen, setIsModalOpen] = useState(false)
@@ -24,6 +29,20 @@ export function VenuesPage() {
     const [isSaving, setIsSaving] = useState(false)
     const [actionError, setActionError] = useState<string | null>(null)
     const [successMessage, setSuccessMessage] = useState<string | null>(null)
+
+    useEffect(() => {
+        if (!openCreateRequested) {
+            return
+        }
+
+        void Promise.resolve().then(() => {
+            setEditingVenue(null)
+            setFormValues(emptyVenue)
+            setActionError(null)
+            setIsModalOpen(true)
+            onActionHandled()
+        })
+    }, [onActionHandled, openCreateRequested])
 
     const filteredVenues = useMemo(() => {
         const normalizedSearch = search.trim().toLowerCase()
