@@ -1,5 +1,11 @@
-import { apiGet } from './apiClient'
+import { apiGet, apiPost, apiPut } from './apiClient'
 import type { Band } from '../types/band'
+
+export type BandInput = {
+    bandName: string
+    genre: string
+    description: string
+}
 
 // Loads band data used by the public website.
 export async function getBands(): Promise<Band[]> {
@@ -10,4 +16,12 @@ export async function getBands(): Promise<Band[]> {
 export async function getBand(): Promise<Band | null> {
     const bands = await getBands()
     return bands[0] ?? null
+}
+
+export async function createBand(band: BandInput): Promise<Band> {
+    return apiPost<Band, BandInput>('/api/bands', band)
+}
+
+export async function updateBand(id: number, band: BandInput): Promise<Band> {
+    return apiPut<Band, BandInput>(`/api/bands/${id}`, band)
 }

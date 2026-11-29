@@ -26,3 +26,8 @@
 select.ui-input {
     appearance: auto;
 }
+
+.ui-textarea {
+    min-height: 120px;
+    resize: vertical;
+}

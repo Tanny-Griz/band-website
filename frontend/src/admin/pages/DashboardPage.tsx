@@ -1,6 +1,8 @@
 import { useShows } from '../../hooks/useShows'
 import { useTours } from '../../hooks/useTours'
 import { useVenues } from '../../hooks/useVenues'
+import { useBand } from '../../hooks/useBand'
+import { AdminBandProfile } from '../components/AdminBandProfile'
 import { AdminQuickActions } from '../components/AdminQuickActions'
 import { AdminStatCard } from '../components/AdminStatCard'
 import { AdminUpcomingShows } from '../components/AdminUpcomingShows'
@@ -9,6 +11,7 @@ export function DashboardPage() {
     const { tours, loading: toursLoading, error: toursError } = useTours()
     const { venues, loading: venuesLoading, error: venuesError } = useVenues()
     const { shows, loading: showsLoading, error: showsError } = useShows()
+    const { band, loading: bandLoading, error: bandError, reloadBand } = useBand()
 
     return (
         <>
@@ -37,6 +40,8 @@ export function DashboardPage() {
                 <AdminUpcomingShows error={showsError} loading={showsLoading} shows={shows} />
                 <AdminQuickActions />
             </div>
+
+            <AdminBandProfile band={band} error={bandError} loading={bandLoading} reloadBand={reloadBand} />
         </>
     )
 }
