@@ -18,3 +18,11 @@
 .ui-input::placeholder {
     color: rgba(255, 255, 255, 0.44);
 }
+
+.ui-input:read-only {
+    color: rgba(255, 255, 255, 0.62);
+}
+
+select.ui-input {
+    appearance: auto;
+}

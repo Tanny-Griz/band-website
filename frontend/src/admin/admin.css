@@ -221,6 +221,10 @@
     min-width: 820px;
 }
 
+.admin-show-entity-table {
+    min-width: 780px;
+}
+
 .admin-tour-status {
     display: inline-flex;
     align-items: center;
@@ -285,10 +289,6 @@
     margin: 0;
     color: rgba(255, 255, 255, 0.62);
     font-size: 13px;
-}
-
-.ui-input:read-only {
-    color: rgba(255, 255, 255, 0.62);
 }
 
 .admin-success-message {

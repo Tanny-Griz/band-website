@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getShows } from '../api/showApi'
 import type { Show } from '../types/show'
 
@@ -7,20 +7,23 @@ export function useShows() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
-    useEffect(() => {
-        async function loadShows() {
-            try {
-                const data = await getShows()
-                setShows(data)
-            } catch {
-                setError('Failed to load shows')
-            } finally {
-                setLoading(false)
-            }
-        }
+    const reloadShows = useCallback(async () => {
+        setLoading(true)
+        setError(null)
 
-        loadShows()
+        try {
+            const data = await getShows()
+            setShows(data)
+        } catch {
+            setError('Failed to load shows')
+        } finally {
+            setLoading(false)
+        }
     }, [])
 
-    return { shows, loading, error }
+    useEffect(() => {
+        void Promise.resolve().then(reloadShows)
+    }, [reloadShows])
+
+    return { shows, loading, error, reloadShows }
 }
