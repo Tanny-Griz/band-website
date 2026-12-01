@@ -264,6 +264,10 @@
     height: 20px;
 }
 
+.admin-table-action .ui-button__label {
+    display: none;
+}
+
 .admin-table-action--danger {
     border-color: rgba(255, 77, 85, 0.68);
     color: #ff7077;
