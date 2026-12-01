@@ -29,6 +29,7 @@ function sortShowsByDate(shows: Show[]) {
 
 export function ShowsSection() {
   const [showAllShows, setShowAllShows] = useState(false)
+  const [currentTime] = useState(() => Date.now())
   const { shows, loading, error } = useShows()
   const sortedShows = sortShowsByDate(shows)
   const visibleShows = showAllShows ? sortedShows : sortedShows.slice(0, visibleShowCount)
@@ -53,28 +54,33 @@ export function ShowsSection() {
         )}
 
         <div className="shows__list">
-          {visibleShows.map((show) => (
-            <article className="shows__item" key={show.showId}>
-              <time className="shows__date" dateTime={show.showDateTime}>
-                <span className="shows__month">{formatShowMonth(show.showDateTime)}</span>
-                <span className="shows__day">{formatShowDay(show.showDateTime)}</span>
-              </time>
+          {visibleShows.map((show) => {
+            const isPastShow = new Date(show.showDateTime).getTime() < currentTime
 
-              <div className="shows__details">
-                <h3>{show.venue.venueName}</h3>
-                <p>{formatVenueLocation(show)}</p>
-              </div>
+            return (
+              <article className="shows__item" key={show.showId}>
+                <time className="shows__date" dateTime={show.showDateTime}>
+                  <span className="shows__month">{formatShowMonth(show.showDateTime)}</span>
+                  <span className="shows__day">{formatShowDay(show.showDateTime)}</span>
+                </time>
 
-              <Button
-                className="shows__ticket-button"
-                href="#tickets"
-                showArrow
-                variant="ticket"
-              >
-                Tickets
-              </Button>
-            </article>
-          ))}
+                <div className="shows__details">
+                  <h3>{show.venue.venueName}</h3>
+                  <p>{formatVenueLocation(show)}</p>
+                </div>
+
+                <Button
+                  className={`shows__ticket-button${isPastShow ? ' shows__ticket-button--past' : ''}`}
+                  disabled={isPastShow}
+                  href={isPastShow ? undefined : '#tickets'}
+                  showArrow
+                  variant="ticket"
+                >
+                  Tickets
+                </Button>
+              </article>
+            )
+          })}
         </div>
 
         {!loading && !error && hasMoreShows && (

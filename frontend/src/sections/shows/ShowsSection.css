@@ -107,6 +107,11 @@
   border-color: rgba(186, 255, 255, 0.8);
 }
 
+.shows__ticket-button--past {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.42);
+}
+
 .shows__toggle {
   display: flex;
   width: fit-content;
