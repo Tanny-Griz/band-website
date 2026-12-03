@@ -10,9 +10,10 @@ import type { AdminQuickAction } from '../components/AdminQuickActions'
 
 type DashboardPageProps = {
     onQuickAction: (action: AdminQuickAction) => void
+    onViewAllShows: () => void
 }
 
-export function DashboardPage({ onQuickAction }: DashboardPageProps) {
+export function DashboardPage({ onQuickAction, onViewAllShows }: DashboardPageProps) {
     const { tours, loading: toursLoading, error: toursError } = useTours()
     const { venues, loading: venuesLoading, error: venuesError } = useVenues()
     const { shows, loading: showsLoading, error: showsError } = useShows()
@@ -42,7 +43,7 @@ export function DashboardPage({ onQuickAction }: DashboardPageProps) {
             </section>
 
             <div className="admin-dashboard-grid">
-                <AdminUpcomingShows error={showsError} loading={showsLoading} shows={shows} />
+                <AdminUpcomingShows error={showsError} loading={showsLoading} onViewAll={onViewAllShows} shows={shows} />
                 <AdminQuickActions onAction={onQuickAction} />
             </div>
 

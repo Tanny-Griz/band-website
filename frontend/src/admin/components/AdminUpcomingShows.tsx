@@ -4,6 +4,7 @@ type AdminUpcomingShowsProps = {
     shows: Show[]
     loading: boolean
     error: string | null
+    onViewAll: () => void
 }
 
 const visibleShowCount = 5
@@ -32,7 +33,7 @@ function formatVenueLocation(show: Show) {
     return [show.venue.city, show.venue.state || show.venue.country].filter(Boolean).join(', ')
 }
 
-export function AdminUpcomingShows({ shows, loading, error }: AdminUpcomingShowsProps) {
+export function AdminUpcomingShows({ shows, loading, error, onViewAll }: AdminUpcomingShowsProps) {
     const upcomingShows = sortUpcomingShows(shows)
 
     return (
@@ -42,7 +43,9 @@ export function AdminUpcomingShows({ shows, loading, error }: AdminUpcomingShows
                     <p className="admin-kicker">Schedule</p>
                     <h3 id="upcoming-shows-title">Upcoming Shows</h3>
                 </div>
-                <span className="admin-section-link" aria-hidden="true">View All →</span>
+                <button className="admin-section-link" type="button" onClick={onViewAll}>
+                    View All →
+                </button>
             </div>
 
             <div className="admin-shows-table-wrap">

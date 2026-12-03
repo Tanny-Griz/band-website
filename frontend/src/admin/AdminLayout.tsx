@@ -74,7 +74,7 @@ export function AdminLayout({
                 </div>
 
                 {activeSection === 'dashboard' ? (
-                    <DashboardPage onQuickAction={onQuickAction} />
+                    <DashboardPage onQuickAction={onQuickAction} onViewAllShows={() => onSectionChange('shows')} />
                 ) : activeSection === 'venues' ? (
                     <VenuesPage onActionHandled={onActionHandled} openCreateRequested={requestedAction === 'venue'} />
                 ) : activeSection === 'tours' ? (
