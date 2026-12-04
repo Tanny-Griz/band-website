@@ -47,6 +47,7 @@
 }
 
 .page-background__image--footer {
+  transform: scaleY(-1);
   top: clamp(1320px, 188svh, 1800px);
   height: 720px;
   object-position: right;
