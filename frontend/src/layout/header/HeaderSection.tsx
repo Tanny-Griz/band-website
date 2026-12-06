@@ -36,14 +36,33 @@ export function HeaderSection() {
       return () => window.removeEventListener('hashchange', setActiveSectionFromHash)
     }
 
+    const intersectionRatios = new Map<string, number>()
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((firstEntry, secondEntry) => secondEntry.intersectionRatio - firstEntry.intersectionRatio)[0]
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            intersectionRatios.set(entry.target.id, entry.intersectionRatio)
+          } else {
+            intersectionRatios.delete(entry.target.id)
+          }
+        })
 
-        if (visibleEntry?.target.id) {
-          setActiveSection(visibleEntry.target.id)
+        if (window.scrollY <= 24) {
+          setActiveSection('home')
+          return
+        }
+
+        const visibleSection = sections
+          .map((section) => ({
+            section,
+            ratio: intersectionRatios.get(section.id) ?? 0,
+          }))
+          .filter(({ ratio }) => ratio > 0)
+          .sort((firstEntry, secondEntry) => secondEntry.ratio - firstEntry.ratio)[0]
+
+        if (visibleSection?.section.id) {
+          setActiveSection(visibleSection.section.id)
         }
       },
       {
@@ -79,6 +98,10 @@ export function HeaderSection() {
   useEffect(() => {
     function updateScrolledState() {
       setIsScrolled(window.scrollY > 24)
+
+      if (window.scrollY <= 24) {
+        setActiveSection('home')
+      }
     }
 
     updateScrolledState()
