@@ -1,7 +1,9 @@
 package com.tanya.bandwebsite.controller;
 
 import com.tanya.bandwebsite.model.Band;
+import com.tanya.bandwebsite.model.Tour;
 import com.tanya.bandwebsite.repository.BandRepository;
+import com.tanya.bandwebsite.repository.TourRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,8 +14,11 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.Base64;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -31,6 +36,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class BandControllerApiTests {
 
     private static final String TEST_BAND_PREFIX = "API Test Band ";
+    private static final String TEST_TOUR_PREFIX = "API Test Tour ";
 
     @Autowired
     private MockMvc mockMvc;
@@ -38,8 +44,18 @@ class BandControllerApiTests {
     @Autowired
     private BandRepository bandRepository;
 
+    @Autowired
+    private TourRepository tourRepository;
+
     @AfterEach
     void cleanUpTestBands() {
+        var testTours = tourRepository.findAll().stream()
+                .filter(tour -> tour.getTourName() != null && tour.getTourName().startsWith(TEST_TOUR_PREFIX))
+                .toList();
+
+        tourRepository.deleteAll(testTours);
+        tourRepository.flush();
+
         var testBands = bandRepository.findAll().stream()
                 .filter(band -> (band.getBandName() != null && band.getBandName().startsWith(TEST_BAND_PREFIX))
                         || (band.getDescription() != null && band.getDescription().contains("API test")))
@@ -59,7 +75,7 @@ class BandControllerApiTests {
 
     @Test
     void getBandByIdReturnsNotFoundForMissingBand() throws Exception {
-        mockMvc.perform(get("/api/bands/9223372036854775807"))
+        mockMvc.perform(get("/api/bands/9999"))
                 .andExpect(status().isNotFound());
     }
 
@@ -67,7 +83,7 @@ class BandControllerApiTests {
     void createBandRequiresAdminCredentials() throws Exception {
         mockMvc.perform(post("/api/bands")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(bandJson("API Test Band Unauthorized", "Rock", "Test description")))
+                        .content(bandJson("API Test Band Unauthorized", "Pop", "Test description")))
                 .andExpect(status().isUnauthorized());
     }
 
@@ -76,7 +92,7 @@ class BandControllerApiTests {
         mockMvc.perform(post("/api/bands")
                         .header(HttpHeaders.AUTHORIZATION, basicAuth("test-admin", "test-password"))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(bandJson("   ", "Rock", "Test description")))
+                        .content(bandJson("   ", "Alt", "Test description")))
                 .andExpect(status().isBadRequest());
     }
 
@@ -118,6 +134,24 @@ class BandControllerApiTests {
 
         mockMvc.perform(get("/api/bands/{id}", band.getBandId()))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void deleteBandWithToursShouldFail() throws Exception {
+        Band band = saveTestBand("With Tour");
+
+        Tour tour = new Tour();
+        tour.setTourName(TEST_TOUR_PREFIX + "Protected Band");
+        tour.setStartDate(LocalDate.now());
+        tour.setEndDate(LocalDate.now().plusDays(30));
+        tour.setBand(band);
+        tourRepository.saveAndFlush(tour);
+
+        assertThrows(Exception.class, () -> mockMvc.perform(delete("/api/bands/{id}", band.getBandId())
+                        .header(HttpHeaders.AUTHORIZATION, basicAuth("test-admin", "test-password")))
+                .andReturn());
+
+        assertTrue(bandRepository.existsById(band.getBandId()));
     }
 
     private Band saveTestBand(String suffix) {
